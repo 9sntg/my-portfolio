@@ -20,6 +20,61 @@ body {
   z-index: 1000;
 }
 
+
+
+/* Home Page */
+/* Home Page */
+/* Home Page */
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  /* Mobile: Image top, Text bottom */
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.home-image-column {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.home-text-column {
+  flex: 1;
+  width: 100%;
+  text-align: center;
+  /* Center text on mobile */
+}
+
+.home-profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 900px) {
+  .home-layout {
+    flex-direction: column;
+    /* Always stacked */
+    align-items: center;
+    /* Aligned Center */
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .home-text-column {
+    text-align: center;
+  }
+
+  .home-profile-img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
 .nav-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -300,7 +355,8 @@ body {
 .project-detail-panel {
   background-color: #fff;
   width: 100%;
-  max-width: 700px; /* increased from 480px */
+  max-width: 700px;
+  /* increased from 480px */
   height: 100%;
   padding: 2rem;
   overflow-y: auto;
@@ -314,6 +370,7 @@ body {
   from {
     transform: translateX(100%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -330,28 +387,33 @@ body {
 
 .project-detail-panel h2 {
   font-size: 1.8rem;
-  margin-bottom: 0.25rem; /* tighter spacing below title */
+  margin-bottom: 0.25rem;
+  /* tighter spacing below title */
 }
 
 .project-detail-panel p {
   font-size: 1rem;
   color: #111;
-  line-height: 1.4; /* reduced from 1.5 */
-  margin-bottom: 0.25rem; /* reduced from 1.5rem */
+  line-height: 1.4;
+  /* reduced from 1.5 */
+  margin-bottom: 0.25rem;
+  /* reduced from 1.5rem */
 }
 
 .detail-image {
   width: 100%;
   border-radius: 12px;
   object-fit: cover;
-  margin-bottom: 0.25rem; /* reduced spacing below image */
+  margin-bottom: 0.25rem;
+  /* reduced spacing below image */
 }
 
 .project-detail-panel .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem; /* reduced from auto */
+  margin-top: 1rem;
+  /* reduced from auto */
 }
 
 .project-detail-panel .project-tag {
@@ -386,12 +448,14 @@ body {
 }
 
 .detail-section:last-of-type {
-  border-bottom: none; /* avoid line after last section */
+  border-bottom: none;
+  /* avoid line after last section */
 }
 
 .detail-title {
   font-size: 1.8rem;
-  font-weight: 500; /* match card title */
+  font-weight: 500;
+  /* match card title */
   margin-bottom: 0.75rem;
 }
 
@@ -423,8 +487,10 @@ body {
 
 .project-card {
   flex: 0 0 clamp(280px, 80vw, 400px);
-  background: #111; /* black background */
-  color: #fff; /* white font */
+  background: #111;
+  /* black background */
+  color: #fff;
+  /* white font */
   border-radius: 16px;
   padding: 1rem;
   scroll-snap-align: start;
@@ -438,25 +504,29 @@ body {
   font-size: 1.2rem;
   font-weight: 500;
   margin: 0.3rem 0 0.1rem;
-  color: #fff; /* white title */
+  color: #fff;
+  /* white title */
 }
 
 .project-description {
   font-size: 1rem;
-  color: #ddd; /* slightly off-white for readability */
+  color: #ddd;
+  /* slightly off-white for readability */
   line-height: 1.4;
   margin: 0.1rem 0 0;
 }
 
 .project-tag {
-  background: #333; /* dark gray tag background */
+  background: #333;
+  /* dark gray tag background */
   color: #fff;
 }
 
 /* Reset project card height for mobile */
 @media (max-width: 768px) {
   .project-card {
-    height: 420px; /* or whatever original height you were using */
+    height: 420px;
+    /* or whatever original height you were using */
   }
 
   .project-title {
@@ -464,7 +534,8 @@ body {
   }
 
   .project-description {
-    font-size: 0.85rem; /* original mobile description size */
+    font-size: 0.85rem;
+    /* original mobile description size */
     line-height: 1.4;
   }
 }
@@ -805,26 +876,26 @@ body {
     max-width: 100%;
     padding: 1.5rem;
   }
-  
+
   .detail-logo {
     width: 84px;
     height: 84px;
   }
-  
+
   .experience-detail-header .logo-placeholder {
     width: 84px;
     height: 84px;
     font-size: 1.9rem;
   }
-  
+
   .experience-detail-panel .detail-title {
     font-size: 1.5rem;
   }
-  
+
   .experience-detail-panel .detail-section p:not(.detail-label) {
     font-size: 0.85rem;
   }
-  
+
   .experience-detail-panel li {
     font-size: 0.85rem;
   }
@@ -834,30 +905,30 @@ body {
   .experience-card-simple {
     padding: 1rem;
   }
-  
+
   .experience-card-content {
     gap: 0.75rem;
   }
-  
+
   .logo-image {
     width: 40px;
     height: 40px;
   }
-  
+
   .logo-placeholder {
     width: 40px;
     height: 40px;
     font-size: 1rem;
   }
-  
+
   .experience-title {
     font-size: 1.2rem;
   }
-  
+
   .experience-company {
     font-size: 0.9rem;
   }
-  
+
   .experience-duration {
     font-size: 0.85rem;
   }
@@ -1181,36 +1252,36 @@ body {
   .timeline-vertical {
     padding-left: 100px;
   }
-  
+
   .timeline-item {
     padding-left: 50px;
   }
-  
+
   .timeline-marker {
     left: 20px;
     width: 12px;
     height: 12px;
   }
-  
+
   .timeline-header {
     padding: 1rem;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  
+
   .timeline-year-left {
     left: -70px;
     font-size: 0.9rem;
   }
-  
+
   .timeline-role {
     font-size: 1.1rem;
   }
-  
+
   .timeline-company {
     font-size: 0.9rem;
   }
-  
+
   .timeline-details {
     padding: 1rem;
   }

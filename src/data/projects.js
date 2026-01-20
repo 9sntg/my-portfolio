@@ -203,7 +203,7 @@ export const professionalProjects = [
     timeline: 'Jun – Aug 2025',
     problem: 'Atria’s QA process for AI agents relied heavily on manual review, making it difficult to detect performance drift or ensure consistent behavior across client deployments. This limited testing scalability and delayed delivery timelines.',
     solution: 'Developed a testing framework that included a simulation agent to replicate client conversations and a reviewer agent to automatically evaluate compliance, tone, and performance. The framework automated regression testing and improved quality assurance coverage.',
-    techStack: ['OpenRouter', 'OpenAI', 'JavaScript', 'AWS Lambda','MongoDB'],
+    techStack: ['OpenRouter', 'OpenAI', 'JavaScript', 'AWS Lambda', 'MongoDB'],
     image: '/small_images/projects/atria-testing_small.webp',
     detailImage: '/small_images/projects/atria-testing_medium.webp',
     tags: ['#ai-agents', '#quality-assurance', '#llm-judge'],
@@ -310,7 +310,7 @@ export const academicProjects = [
     outcome: 'Implemented a MapReduce pipeline to process and aggregate urban crime data, producing geospatial clusters and KML visualizations for Google Earth. Enabled policy-relevant insights through interactive mapping of high-risk areas.',
     image: '/small_images/projects/crime_small.webp',
     detailImage: '/small_images/projects/crime_medium.webp',
-    tags: [ '#map-reduce', '#data-analytics', '#geospatial'],
+    tags: ['#map-reduce', '#data-analytics', '#geospatial'],
     description: 'Developed a Hadoop-based workflow for distributed processing and geospatial visualization of urban crime data.'
   },
   {
@@ -352,6 +352,22 @@ export const academicProjects = [
   },
   {
     id: 7,
+    title: 'AWS Generative AI Social Listening',
+    course: 'Measuring Social',
+    institution: 'Carnegie Mellon University',
+    role: 'Data Analyst',
+    timeline: 'Spring 2025',
+    goal: 'Develop a Brandwatch-based social listening framework to measure share of voice, segment audience personas, and extract actionable insights on AWS’s Generative AI products across business, technical, and developer communities.',
+    techStack: ['Brandwatch', 'Python'],
+    outcome: 'Created detailed segmentation queries for business decision-makers, technical leads, and developers. Delivered dashboards with topic, interest, and product-level analysis, along with CSV exports of persona-specific insights. Generated competitive benchmarks and strategic recommendations for AWS marketing.',
+    image: '/small_images/projects/aws_small.webp',
+    detailImage: '/small_images/projects/aws_medium.webp',
+    tags: ['#social-listening', '#generativeai', '#aws'],
+    description: 'Led a full-cycle social intelligence project leveraging Brandwatch to monitor and analyze GenAI conversations around AWS. Built advanced queries, filtered noise, and produced dashboards and CSV reports across multiple personas and product categories.',
+    github: []
+  },
+  {
+    id: 8,
     title: 'Personal Learning Platform with RAG Evaluation',
     course: 'Applications of NL(X) and LLMs',
     institution: 'Carnegie Mellon University',
@@ -371,7 +387,7 @@ export const academicProjects = [
     ]
   },
   {
-    id: 8,
+    id: 9,
     title: 'Air Quality Prediction and MLOps Deployment',
     course: 'Fundamentals of Operationalizing AI',
     institution: 'Carnegie Mellon University',
@@ -390,7 +406,7 @@ export const academicProjects = [
     ]
   },
   {
-    id: 9,
+    id: 10,
     title: 'Capstone – FLM Haiti: Offline-Capable EMR',
     course: 'Capstone Project',
     institution: 'Carnegie Mellon University',
@@ -403,5 +419,24 @@ export const academicProjects = [
     detailImage: '/small_images/projects/emr_medium.webp',
     tags: ['#healthtech', '#offline-systems', '#emr'],
     description: 'Focused on backend architecture, deployment, and testing of an offline EMR solution; assessed open-source alternatives for scalability and long-term viability in low-connectivity healthcare settings.'
+  },
+  {
+    id: 11,
+    title: 'EEG–Image Classification and Caption Retrieval',
+    course: 'Introduction to Deep Learning',
+    institution: 'Carnegie Mellon University',
+    role: 'ML Researcher',
+    timeline: 'Fall 2025',
+    goal: 'Explore whether visual perception can be decoded from EEG signals and aligned with multimodal representations such as CLIP to enable EEG-driven image classification and caption retrieval.',
+    techStack: ['Python', 'PyTorch', 'NumPy', 'CLIP', 'Transformers', 'Weights & Biases'],
+    outcome: 'Implemented and evaluated the EEG classification baseline, reproduced published results, validated CLIP retrieval metrics, and built the foundation for a multimodal alignment framework connecting EEG signals with semantic text embeddings.',
+    image: '/small_images/projects/eeg_small.webp',
+    detailImage: '/small_images/projects/eeg_medium.webp',
+    tags: ['#deeplearning', '#eeg', '#multimodal', '#clip'],
+    description: 'Implemented baseline EEG classifiers and CLIP retrieval experiments to establish the foundations for mapping EEG signals into a shared semantic embedding space for image classification and caption retrieval.',
+    github: [
+      { name: 'Project Repository', url: 'https://github.com/9sntg/exploring-eeg.git' },
+    ]
   }
+
 ];
