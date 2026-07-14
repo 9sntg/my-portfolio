@@ -56,6 +56,14 @@ not after, not in a batch.
 - `CHANGELOG.md` — this file.
 
 ### Changed
+- Nav is a floating dark pill (bunch.agency's `.nav_inner`: `border-radius: 100vw`, detached from
+  the top edge, inverted against the light canvas). Tabs only — the name lives in the hero.
+- Work tiles are **typographic, not photographic**. No `<img>` ships anywhere on the site.
+  Oversized index numeral, client, title, tech stack; a deterministic fill rhythm (every 4th ink,
+  every 7th blue) so the grid reads as a composition. Tile labels strip the parenthetical
+  descriptors baked into the data (`Atria (AI Agents Startup)` → `Atria`).
+- `CLAUDE.md` rewritten. It still described the React SPA — every word of it had gone stale across
+  three waves, which is precisely the failure mode the rules warn about.
 - `src/` → `legacy-spa/`. Astro claims `src/pages/` for its router; the old SPA is preserved intact
   for the wave-2 content migration and is removed at cutover. Untouched on `main`.
 - `@dnd-kit/utilities` promoted to a direct dependency — `About.jsx` imported it while it resolved

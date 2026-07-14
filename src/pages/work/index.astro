@@ -35,7 +35,7 @@ const academic = all.filter((p) => p.data.kind === 'academic');
         <h2 data-reveal>Academic</h2>
         <p class="label meta" data-reveal>{academic.length} projects</p>
       </div>
-      <WorkGrid items={academic} />
+      <WorkGrid items={academic} offset={professional.length} />
     </div>
   </section>
 </BaseLayout>

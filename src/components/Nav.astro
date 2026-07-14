@@ -1,5 +1,9 @@
 ---
+// A floating dark pill, detached from the edges — bunch.agency's `.nav_inner`:
+//   border-radius: 100vw; margin-top: 1rem; background: dark; color: light.
+// It inverts against the light canvas, which is why it needs no border and no shadow.
 const links = [
+  { href: '/', label: 'Index' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -7,19 +11,28 @@ const links = [
 const path = Astro.url.pathname;
 ---
 
-<header class="nav shell">
-  <a href="/" class="nav__mark">Santiago Bolaños</a>
-  <nav aria-label="Main">
-    <ul class="nav__list">
-      {links.map((l) => (
-        <li>
-          <a href={l.href} class="nav__link label" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
-            {l.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+<header class="nav">
+  <div class="nav__pill">
+    <nav aria-label="Main">
+      <ul class="nav__list">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="nav__link label"
+                aria-current={
+                  (l.href === '/' ? path === '/' : path.startsWith(l.href)) ? 'page' : undefined
+                }
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <style>
@@ -29,32 +42,81 @@ const path = Astro.url.pathname;
     inset-inline: 0;
     z-index: 100;
     display: flex;
+    justify-content: center;
+    padding-block-start: 1rem; /* floats free of the top edge */
+    padding-inline: var(--gutter);
+    pointer-events: none; /* the bar is only a container; the pill is what's clickable */
+  }
+
+  .nav__pill {
+    pointer-events: auto;
+    display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 1.25rem;
-    background: rgb(var(--bg-rgb) / 0.86);
-    backdrop-filter: blur(8px);
+    /* hugs its content — a compact floating island of tabs, nothing else */
+    inline-size: auto;
+    padding: 0.35rem;
+
+    /* the pill: inverted against the light canvas */
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--bg);
+
+    transition: transform 0.5s var(--ease);
   }
-  .nav__mark {
-    font-weight: var(--w-label);
-    font-size: var(--t-label);
-    letter-spacing: 0;
-    color: inherit;
-    text-decoration: none;
-  }
+
   .nav__list {
     display: flex;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 0.15rem;
     list-style: none;
     padding: 0;
   }
+
   .nav__link {
-    color: var(--ink);
+    display: block;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--r-pill);
+    color: var(--bg);
     text-decoration: none;
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease);
   }
-  /* the reference's whole personality in one declaration */
-  .nav__link:hover,
+
+  /* the current page is the one blue fill in the nav — the accent as a signal */
   .nav__link[aria-current='page'] {
-    text-decoration: line-through;
+    background: var(--blue);
+    color: var(--card);
+  }
+
+  .nav__link:hover:not([aria-current='page']),
+  .nav__link:focus-visible:not([aria-current='page']) {
+    background: rgb(var(--bg-rgb) / 0.14);
+  }
+
+  /* focus ring must stay visible against the dark pill */
+  .nav__link:focus-visible {
+    outline-color: var(--bg);
+  }
+
+  @media (max-width: 600px) {
+    .nav__link {
+      padding-inline: 0.6rem;
+    }
   }
 </style>
+
+<script>
+  // Nudge the pill down a few pixels once you leave the hero, so it reads as floating
+  // rather than pinned. Purely decorative — bails entirely under reduced-motion.
+  const pill = document.querySelector<HTMLElement>('.nav__pill');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (pill && !reduced) {
+    const onScroll = () => {
+      pill.style.transform = window.scrollY > 40 ? 'translateY(4px)' : 'translateY(0)';
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

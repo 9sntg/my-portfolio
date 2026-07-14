@@ -1,30 +1,56 @@
 ---
-// Work as a square media grid (ngan-nguyen's move), not a ruled index and not cards.
-// Every tile is a hard 1:1 crop at the same gap, so individually ordinary screenshots read
-// as a curated SET. The grid does the work, not the photograph.
-// The insight lives in the hover tagline — typography, not imagery.
+// Work as TYPOGRAPHIC tiles — no imagery at all.
+//
+// stefanvitasovic.dev ships ZERO images: the page is filled by type, grid geometry, and one blue.
+// That is the honest answer for a consultant whose work product is analysis, not visuals — and it
+// is *more* Dutch, not less (Experimental Jetset: type as object, no photographs).
+//
+// The tiles cycle a deterministic fill rhythm so the grid reads as a composition rather than a
+// list: mostly canvas with a hairline, every 4th inverted to ink, every 7th the one blue.
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   items: CollectionEntry<'projects'>[];
+  /** Continue the fill rhythm across a second grid on the same page. */
+  offset?: number;
 }
-const { items } = Astro.props;
+const { items, offset = 0 } = Astro.props;
+
+/**
+ * Tile labels show the organisation NAME only.
+ * Three entries carry a parenthetical descriptor in the data — "Atria (AI Agents Startup)",
+ * "AMV (Stock Market Regulator)", "Krealo (Investment Fund)" — which reads as a name plus an
+ * explanation crammed into one label. The full string still appears on the detail page, where
+ * there is room for it.
+ */
+const orgName = (s: string): string => s.replace(/\s*\([^)]*\)\s*$/, '').trim();
+
+/** Deterministic, never random — the rhythm must be stable across builds. */
+const fillFor = (i: number): 'plain' | 'ink' | 'blue' => {
+  const n = i + offset;
+  if (n % 7 === 3) return 'blue';
+  if (n % 4 === 2) return 'ink';
+  return 'plain';
+};
 ---
 
 <ul class="work">
   {
-    items.map((p) => (
-      <li class="tile" data-reveal>
+    items.map((p, i) => (
+      <li class="tile" data-fill={fillFor(i)} data-reveal>
         <a href={`/work/${p.data.slug}`} class="tile__link">
-          <span class="tile__media">
-            <img src={p.data.image} alt="" loading="lazy" decoding="async" width="600" height="600" />
-            <span class="tile__client label">
-              {p.data.kind === 'professional' ? p.data.company : p.data.institution}
+          <span class="tile__index">{String(i + offset + 1).padStart(2, '0')}</span>
+
+          <span class="tile__body">
+            <span class="tile__client">
+              {orgName(p.data.kind === 'professional' ? p.data.company : p.data.institution)}
             </span>
+            <span class="tile__title">{p.data.title}</span>
           </span>
-          <span class="tile__over">
-            <span class="tile__line">{p.data.title}</span>
-            <span class="tile__cta label">Case study ↗</span>
+
+          <span class="tile__foot">
+            <span class="tile__stack">{p.data.techStack.slice(0, 3).join(' · ')}</span>
+            <span class="tile__arrow" aria-hidden="true">↗</span>
           </span>
         </a>
       </li>
@@ -57,89 +83,108 @@ const { items } = Astro.props;
   }
 
   .tile__link {
-    position: relative;
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    border-radius: var(--r-sm);
-    overflow: hidden;
-  }
-
-  /* forced square. object-fit does the cropping. */
-  .tile__media {
-    position: relative;
-    display: block;
-    aspect-ratio: 1;
-    background: var(--card);
-    border-radius: var(--r-sm);
-    overflow: hidden;
-  }
-  .tile__media img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.7s var(--ease);
-  }
-  .tile__link:hover img,
-  .tile__link:focus-visible img {
-    transform: scale(1.04);
-  }
-
-  /* the client pill — stamps a name on anything and makes it read as a case */
-  .tile__client {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0.75rem;
-    padding: 0.35rem 0.7rem;
-    border-radius: var(--r-pill);
-    background: rgb(var(--bg-rgb) / 0.82);
-    backdrop-filter: blur(6px);
-    color: var(--ink);
-    font-weight: var(--w-label);
-  }
-
-  /* the insight is TYPE, not image */
-  .tile__over {
-    position: absolute;
-    inset: 0;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.75rem;
+    gap: 1rem;
+
+    aspect-ratio: 1;
     padding: 1.25rem;
-    background: rgb(var(--ink-rgb) / 0.88);
+
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+
+    transition:
+      background-color 0.45s var(--ease),
+      color 0.45s var(--ease),
+      transform 0.45s var(--ease);
+  }
+
+  /* the fill rhythm */
+  [data-fill='plain'] .tile__link {
+    background: transparent;
+    border: 1px solid var(--hair);
+  }
+  [data-fill='ink'] .tile__link {
+    background: var(--ink);
     color: var(--bg);
-    opacity: 0;
-    transition: opacity 0.45s var(--ease);
   }
-  .tile__link:hover .tile__over,
-  .tile__link:focus-visible .tile__over {
-    opacity: 1;
+  [data-fill='blue'] .tile__link {
+    background: var(--blue);
+    color: var(--card);
   }
-  .tile__line {
+
+  /* every tile inverts on hover, so the grid animates as one system */
+  .tile__link:hover,
+  .tile__link:focus-visible {
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-3px);
+  }
+  [data-fill='ink'] .tile__link:hover,
+  [data-fill='ink'] .tile__link:focus-visible {
+    background: var(--blue);
+    color: var(--card);
+  }
+
+  /* the oversized index number — the only "decoration", and it is type */
+  .tile__index {
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: var(--w-display);
+    letter-spacing: var(--ls-h1);
+    line-height: 0.8;
+    opacity: 0.35;
+  }
+
+  .tile__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-block-start: auto; /* the title sits on the floor of the tile */
+  }
+
+  .tile__client {
+    font-size: var(--t-label);
+    font-weight: var(--w-label);
+    opacity: 0.7;
+  }
+
+  .tile__title {
     font-size: var(--t-h3);
     font-weight: var(--w-display);
     letter-spacing: var(--ls-h2);
-    line-height: 1.05;
+    line-height: 1.02;
     text-wrap: balance;
   }
-  .tile__cta {
-    color: var(--bg);
-    opacity: 0.75;
+
+  .tile__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid currentColor;
+    border-color: color-mix(in oklab, currentColor 25%, transparent);
   }
 
-  /* touch devices never hover — show the tagline underneath instead */
-  @media (hover: none) {
-    .tile__over {
-      position: static;
-      opacity: 1;
-      background: none;
-      color: inherit;
-      padding: 0.75rem 0 0;
-    }
-    .tile__cta {
-      color: var(--ink-2);
-    }
+  .tile__stack {
+    font-size: var(--t-label);
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  .tile__arrow {
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .tile__link:hover .tile__arrow,
+  .tile__link:focus-visible .tile__arrow {
+    opacity: 1;
+    transform: none;
   }
 </style>
