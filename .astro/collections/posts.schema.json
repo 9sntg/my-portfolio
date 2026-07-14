@@ -1,0 +1,71 @@
+{
+  "$ref": "#/definitions/posts",
+  "definitions": {
+    "posts": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "errorMessage": {
+              "pattern": "slug must be lowercase kebab-case"
+            }
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": {
+              "minLength": "title must not be empty"
+            }
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "integer",
+                "format": "unix-time"
+              }
+            ]
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": {
+              "minLength": "excerpt must not be empty"
+            }
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": {
+              "minLength": "body must not be empty"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "date",
+          "excerpt",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

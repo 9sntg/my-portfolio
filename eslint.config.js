@@ -33,7 +33,11 @@ export default [
     rules: {
       ...jsxA11y.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        // ignoreRestSiblings allows the omit-by-destructure idiom: `const { id, ...rest } = entry`
+        { varsIgnorePattern: '^[A-Z_]', ignoreRestSiblings: true },
+      ],
 
       // The specific defects the old SPA shipped. Errors, not warnings.
       'jsx-a11y/click-events-have-key-events': 'error',
@@ -55,8 +59,16 @@ export default [
 
   // Node-side scripts and configs
   {
-    files: ['scripts/**/*.js', '*.config.{js,mjs,ts}'],
+    files: ['scripts/**/*.{js,mjs}', '*.config.{js,mjs,ts}'],
     languageOptions: { globals: { ...globals.node } },
+    rules: {
+      // typescript-eslint's recommended config applies its own no-unused-vars to every file,
+      // so the override has to name that rule, not the base one.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { varsIgnorePattern: '^[A-Z_]', ignoreRestSiblings: true },
+      ],
+    },
   },
 
   // Tests

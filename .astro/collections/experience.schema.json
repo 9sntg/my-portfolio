@@ -1,0 +1,166 @@
+{
+  "$ref": "#/definitions/experience",
+  "definitions": {
+    "experience": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "errorMessage": {
+                  "pattern": "slug must be lowercase kebab-case"
+                }
+              },
+              "year": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "year must not be empty"
+                }
+              },
+              "company": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "company must not be empty"
+                }
+              },
+              "logo": {
+                "type": "string",
+                "pattern": "^\\/"
+              },
+              "duration": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "duration must not be empty"
+                }
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "description must not be empty"
+                }
+              },
+              "technologies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "errorMessage": {
+                    "minLength": "technology must not be empty"
+                  }
+                }
+              },
+              "achievements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "errorMessage": {
+                    "minLength": "achievement must not be empty"
+                  }
+                }
+              },
+              "kind": {
+                "type": "string",
+                "const": "professional"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "role must not be empty"
+                }
+              },
+              "industry": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "industry must not be empty"
+                }
+              }
+            },
+            "required": [
+              "slug",
+              "year",
+              "company",
+              "logo",
+              "duration",
+              "description",
+              "technologies",
+              "achievements",
+              "kind",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/slug"
+              },
+              "year": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/year"
+              },
+              "company": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/company"
+              },
+              "logo": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/logo"
+              },
+              "duration": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/duration"
+              },
+              "description": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/description"
+              },
+              "technologies": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/technologies"
+              },
+              "achievements": {
+                "$ref": "#/definitions/experience/additionalProperties/anyOf/0/properties/achievements"
+              },
+              "kind": {
+                "type": "string",
+                "const": "academic"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "title must not be empty"
+                }
+              }
+            },
+            "required": [
+              "slug",
+              "year",
+              "company",
+              "logo",
+              "duration",
+              "description",
+              "technologies",
+              "achievements",
+              "kind",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

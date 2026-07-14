@@ -9,6 +9,18 @@ not after, not in a batch.
 ## [Unreleased]
 
 ### Added
+- **Wave 2 — content collections** (spec `002-content-collections`). All content moved out of
+  hand-written JS arrays into typed, Zod-validated Astro content collections. 26 projects
+  (14 professional, 12 academic) and 6 experience entries migrated **mechanically**, not retyped.
+  Field-by-field parity against the legacy arrays is asserted by tests, not claimed.
+- The professional/academic split is now an explicit **discriminated union** on `kind`. The old
+  code inferred it from a missing field (`isAcademic = project.course !== undefined`), so adding
+  `course` to a professional project would silently switch its template.
+- **Placeholder gate**: schema refinement rejects `[Your Program]`, `[Year]`, `your-form-id`,
+  `example.com`, `lorem ipsum`, `TODO`/`FIXME`/`TBD` in any string field. **Proven red** — the
+  literal string on the live `/resume` page now fails the build, naming the entry and the field.
+- `slug` replaces the numeric `id` as the stable content key.
+
 - **Wave 1 — scaffold and walls** (spec `001-scaffold-and-walls`, plan `001-astro-ssg-rebuild`).
   Astro 5 + React islands + TypeScript (strict). Build is now `astro check && astro build`, so a
   type error fails the build. First prerendered output: `dist/index.html` ships a real `<h1>` —
@@ -40,6 +52,9 @@ not after, not in a batch.
   no installed `node_modules`, and no CI.
 
 ### Removed
+- The three lorem-ipsum blog posts were **not migrated**. The `posts` collection ships with a
+  schema and zero entries. Fake content is not information.
+
 - `react-draggable` (installed, never imported), `react-router-dom` (Astro does file-based routing),
   `vite` + `@vitejs/plugin-react` (Astro bundles Vite), `eslint-plugin-react-refresh` (Vite-specific).
 - `react-simple-typewriter` — used by the old home page. Dropped pending the design rebuild; re-add

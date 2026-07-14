@@ -1,0 +1,245 @@
+{
+  "$ref": "#/definitions/projects",
+  "definitions": {
+    "projects": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "errorMessage": {
+                  "pattern": "slug must be lowercase kebab-case"
+                }
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "title must not be empty"
+                }
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "role must not be empty"
+                }
+              },
+              "timeline": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "timeline must not be empty"
+                }
+              },
+              "techStack": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "errorMessage": {
+                    "minLength": "techStack item must not be empty"
+                  }
+                },
+                "minItems": 1
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "description must not be empty"
+                }
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^\\/"
+              },
+              "detailImage": {
+                "type": "string",
+                "pattern": "^\\/"
+              },
+              "kind": {
+                "type": "string",
+                "const": "professional"
+              },
+              "company": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "company must not be empty"
+                }
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "location must not be empty"
+                }
+              },
+              "industry": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "industry must not be empty"
+                }
+              },
+              "problem": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "problem must not be empty"
+                }
+              },
+              "solution": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "solution must not be empty"
+                }
+              }
+            },
+            "required": [
+              "slug",
+              "title",
+              "role",
+              "timeline",
+              "techStack",
+              "tags",
+              "description",
+              "image",
+              "detailImage",
+              "kind",
+              "company",
+              "location",
+              "industry",
+              "problem",
+              "solution"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/slug"
+              },
+              "title": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/title"
+              },
+              "role": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/role"
+              },
+              "timeline": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/timeline"
+              },
+              "techStack": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/techStack"
+              },
+              "tags": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/tags"
+              },
+              "description": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/description"
+              },
+              "image": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/image"
+              },
+              "detailImage": {
+                "$ref": "#/definitions/projects/additionalProperties/anyOf/0/properties/detailImage"
+              },
+              "kind": {
+                "type": "string",
+                "const": "academic"
+              },
+              "course": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "course must not be empty"
+                }
+              },
+              "institution": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "institution must not be empty"
+                }
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "goal must not be empty"
+                }
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": {
+                  "minLength": "outcome must not be empty"
+                }
+              },
+              "github": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "errorMessage": {
+                        "minLength": "github.name must not be empty"
+                      }
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "slug",
+              "title",
+              "role",
+              "timeline",
+              "techStack",
+              "tags",
+              "description",
+              "image",
+              "detailImage",
+              "kind",
+              "course",
+              "institution",
+              "goal",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
