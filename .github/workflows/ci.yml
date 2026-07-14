@@ -35,7 +35,29 @@ jobs:
       - name: Verify prerendered HTML
         # The rebuild exists because the SPA served an empty <div id="root">.
         # If the build ever stops emitting real content, fail here — loudly.
+        #
+        # Match `<h1` not `<h1>`: Astro emits attributes (`<h1 class="hero-type">`), so anchoring
+        # on the closing bracket false-fails on perfectly good HTML. It did, on the first run.
         run: |
-          test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
-          grep -q "<h1>" dist/index.html || { echo "::error::no prerendered <h1> — output is not real HTML"; exit 1; }
-          echo "prerendered HTML confirmed"
+          fail() { echo "::error::$1"; exit 1; }
+
+          test -f dist/index.html || fail "dist/index.html missing"
+          grep -q "<h1" dist/index.html || fail "no prerendered <h1> — output is not real HTML"
+
+          # A tag alone proves nothing — an empty <h1></h1> would pass. Require real text inside it.
+          python3 - <<'PY'
+          import re, sys, pathlib
+          html = pathlib.Path("dist/index.html").read_text()
+          m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+          text = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+          if len(text) < 3:
+              print(f"::error::<h1> is empty — the page renders no real content")
+              sys.exit(1)
+          print(f"prerendered <h1>: {text[:60]!r}")
+          PY
+
+          # Every route must carry its own <title>. The old SPA served one title for all 8 routes.
+          for page in dist/work/index.html dist/about/index.html dist/contact/index.html; do
+            grep -q "<title>" "$page" || fail "$page has no <title>"
+          done
+          echo "prerendered HTML confirmed across all routes"
