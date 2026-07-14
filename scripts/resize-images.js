@@ -58,8 +58,7 @@ async function processImage(imagePath) {
     const relativePath = path.relative(config.sourceDir, imagePath);
     const dirName = path.dirname(relativePath);
     const fileName = path.basename(imagePath, path.extname(imagePath));
-    const ext = path.extname(imagePath).toLowerCase();
-    
+
     console.log(`Processing: ${relativePath}`);
     
     // Create output directory structure

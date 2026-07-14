@@ -1,0 +1,41 @@
+# CI — the wall. Spec: specs/001-scaffold-and-walls.md (FR-5).
+# Any failure here fails the run. A gate that only advises is not a gate.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint (ESLint + jsx-a11y + astro)
+        run: npm run lint
+
+      - name: Test (Vitest)
+        run: npm run test
+
+      - name: Build (astro check + astro build)
+        run: npm run build
+
+      - name: Verify prerendered HTML
+        # The rebuild exists because the SPA served an empty <div id="root">.
+        # If the build ever stops emitting real content, fail here — loudly.
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
+          grep -q "<h1>" dist/index.html || { echo "::error::no prerendered <h1> — output is not real HTML"; exit 1; }
+          echo "prerendered HTML confirmed"

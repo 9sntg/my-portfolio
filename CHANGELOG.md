@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+Every code change lands one line under `[Unreleased]`, committed **with** the code —
+not after, not in a batch.
+
+## [Unreleased]
+
+### Added
+- **Wave 1 — scaffold and walls** (spec `001-scaffold-and-walls`, plan `001-astro-ssg-rebuild`).
+  Astro 5 + React islands + TypeScript (strict). Build is now `astro check && astro build`, so a
+  type error fails the build. First prerendered output: `dist/index.html` ships a real `<h1>` —
+  the SPA's empty `<div id="root">` is gone.
+- Test wall: Vitest + Testing Library + jsdom. **Proven red** (a deliberate failing test exits
+  non-zero) then green.
+- Lint wall: ESLint flat config with `eslint-plugin-jsx-a11y` (a11y rules as `error`, not `warn`),
+  `eslint-plugin-astro`, `typescript-eslint`. **Proven red** — a `<div onClick>` with no keyboard
+  handler is rejected by `jsx-a11y/click-events-have-key-events` and
+  `jsx-a11y/no-static-element-interactions`, the exact defect the old SPA shipped — then green.
+- CI (`.github/workflows/ci.yml`): lint + test + build on every push and PR, plus a guard that
+  fails the run if `dist/index.html` ever stops containing prerendered content.
+- `rules/` — ported subset (69 files) of the RV Academy rulebook, filtered to Astro + React +
+  TypeScript + Cloudflare Pages. Front door: `rules/crossroads.md`.
+- `specs/` — behavior contracts. Draft → Active → Deprecated; implement only against Active.
+- `plans/001-astro-ssg-rebuild/` — the stack decision, with a weighted matrix over four candidates.
+- `CLAUDE.md` — project orientation for a fresh agent, including the known-issues list.
+- `CHANGELOG.md` — this file.
+
+### Changed
+- `src/` → `legacy-spa/`. Astro claims `src/pages/` for its router; the old SPA is preserved intact
+  for the wave-2 content migration and is removed at cutover. Untouched on `main`.
+- `@dnd-kit/utilities` promoted to a direct dependency — `About.jsx` imported it while it resolved
+  only transitively, a latent break.
+
+### Fixed
+- `scripts/resize-images.js`: removed an unused `ext` variable. Found by the new lint wall on its
+  first run — the defect predates this wave and had never been caught because ESLint had no plugins,
+  no installed `node_modules`, and no CI.
+
+### Removed
+- `react-draggable` (installed, never imported), `react-router-dom` (Astro does file-based routing),
+  `vite` + `@vitejs/plugin-react` (Astro bundles Vite), `eslint-plugin-react-refresh` (Vite-specific).
+- `react-simple-typewriter` — used by the old home page. Dropped pending the design rebuild; re-add
+  as an island dependency if the typewriter effect survives wave 3.
