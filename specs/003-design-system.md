@@ -11,76 +11,85 @@
 
 Wave 3. The design constitution and the layout shell.
 
-This spec exists because "rebuild the design" was flagged in the plan as a risk with **no
-acceptance criterion** — and "better" is not testable. The direction was settled empirically:
-a v1 prototype (three hues, rounded card grid, floating geometric shapes, Jost + Work Sans) was
-**rejected** — "too plain, colors wrong, too loud." A v2 prototype, built from a teardown of
-[cloudstudio.es](https://cloudstudio.es), was accepted.
+The plan flagged "rebuild the design" as a risk with **no acceptance criterion** — "better" is not
+testable. The direction was settled empirically, over three rounds:
 
-The rules below are derived from that teardown. They are not preferences; they are the
-constitution this wave refactors against.
+| # | Direction | Verdict |
+|---|-----------|---------|
+| v1 | Mustard/teal/cream, rounded card grid, floating geometric shapes, Jost + Work Sans | **Rejected** — "too plain, colors wrong, too loud" |
+| v2 | Lemon `#FFF48D` full-bleed color field, Bricolage + Geist Mono, ruled index with black hover-wipe, grain + vignette, dark inverted panels | **Rejected on reflection** — operator moved to a Dutch/Amsterdam direction |
+| **v3** | **Off-white canvas, one grotesque at light weight, zero texture, one blue accent, square media grid** | **ACCEPTED** |
+
+v3 is derived from a raw-source teardown of three references the operator chose, which
+**independently agree with one another**: [bunch.agency](https://www.bunch.agency),
+[stefanvitasovic.dev](https://stefanvitasovic.dev/about), [ngan-nguyen.com](https://www.ngan-nguyen.com).
+
+| | bunch | stefan | ngan |
+|---|---|---|---|
+| Canvas | beige `#EEE7D5` | bone `#f1efeb` | whitesmoke `#F5F5F5` |
+| Typeface | one grotesque | one grotesque | one grotesque (**Bricolage**) |
+| Display weight | 500 | medium | **300** |
+| Mono layer | none | none | none |
+| Texture | zero | zero | zero |
+| Accent | blue `#0017FE` | cobalt `#066bbd` | periwinkle `#8290F5` |
+| Container | full-bleed | **no max-width** | `padding: 0 4vw` |
+
+All three accents are blue-violet. That is the formula, not a coincidence.
 
 ## The constitution
 
-**1. One hue. There is no accent color.**
-`--bg` and `--accent` are the same value. The background *is* the accent. The v1 failure was
-three competing hues with no hierarchy — the eye could not tell wall from ornament.
+**1. Off-white canvas. Never a color field, never pure white.**
+`#f1efeb`. White objects must read as sitting *on* it. Color is 3–5% of pixels — a signal, not a
+ground. (v2 failed because it made color the ground.)
 
-**2. The hue is high-key and bright, never muted.**
-Near-black on it must clear **≥ 15:1**. This is counterintuitive and it is the crux: *a bright
-saturated color at high contrast reads calm; a muted color at low contrast reads muddy and loud.*
-Mustard (`#E1A730`) failed because it is dark and low-luminance. Lemon (`#FFF48D`) succeeds at
-17.09:1.
+**2. Exactly ONE accent, and it is a FILL first.**
+Electric blue `#0017FE`. Legal as large display type (6.6:1 on the canvas) and as a fill with white
+on it. **Never** as small text, never as a mood.
 
-**3. Zero abstract decoration.**
-No floating blobs, circles, or geometric filler. Every non-type element must depict something
-real — the work, the process, the data. Decoration that means nothing is what made v1 feel
-simultaneously loud and empty.
+**3. ONE typeface. No mono, no serif, no second family.**
+Bricolage Grotesque. The label layer is the same grotesque, small and mid-weight. The
+"mono = technical credibility" tic is absent from all three references and is banned here.
 
-**4. No card grids.**
-Work is a **ruled index**: full-width rows, 2.5px rules, mono row numbers, and a black panel
-that wipes in from the left on hover while the text inverts to the hue. Rounded card grids are
-the templated default and are banned.
+**4. Hierarchy is SCALE, not weight. Nothing is bold.**
+Display type is **weight 300**. The size range runs ~14px to ~9rem with nothing in between.
+All the drama is scale; none is decoration.
 
-**5. One characterful grotesque + a mono micro-layer.**
-Bricolage Grotesque carries display *and* body (body copy at weight 600). Geist Mono carries
-every kicker, tag, number, and caption at 12px / `+0.14em` / uppercase. **The sans/mono split is
-the split that matters** — a display/body split between two lookalike sans buys nothing.
+**5. Tracking is negative; leading is sub-100% on display.**
+`-0.04em` on the hero, `-0.015em` on body. `line-height: 0.85–0.88` on display. This tightness —
+not raw size — is most of the "studio" signal.
 
-**6. Type is the artwork.**
-`h1` runs to 176px at `line-height: .9`, `letter-spacing: -0.045em`. Nothing exists between the
-extreme display sizes and the 12px mono layer. If the h1 is comfortable, it is too small.
+**6. ZERO texture.**
+No grain, no noise, no vignette, no blend modes. All three references have literally none. The
+surface is perfectly flat. (v2's grain overlay was the tell that it was a different school entirely.)
 
-**7. Grain + vignette over everything.**
-Two `position: fixed` overlays, ~15 lines. This is the highest impact-per-byte move available
-and the difference between "color field" and "unstyled div."
+**7. Near-full-bleed. No max-width container.**
+`padding-inline: 4vw`. A fluid rem root (`clamp(16px, 1.389vw, 22px)`) makes the whole page scale
+like a printed spread rather than sitting in a box.
 
-**8. Inversion is the rhythm.**
-A one-hue site needs near-black sections to breathe. Dark panels use `border-radius: 36px 36px 0 0`
-(a deck metaphor, not a card) and carry an oversized ghost numeral bleeding off the corner.
+**8. Soft corners as a system.**
+8px tiles, 16px cards, 30px slabs, pill buttons. Hard-edged De Stijl would be a misread — the
+references are the *Studio Dumbar → contemporary Amsterdam* lineage, not Mondrian.
 
-**9. One easing curve, site-wide.**
-`cubic-bezier(.16, 1, .3, 1)` for every transition. The consistency is invisible and essential.
+**9. Bottom-anchored hero with a hairline rule beneath.**
+`min-height: 100svh; justify-content: flex-end`. The strongest shared structural signature.
 
-**10. Character comes from color, type, layout, and motion — in that order. Not imagery.**
-The reference ships 3 images and zero photography. This is the most transferable finding for a
-portfolio without great photography.
+**10. Work is a square media grid.**
+Hard 1:1 crops at a uniform gap, a frosted client pill in the corner, and the project title revealed
+as a **typographic** hover overlay. Because every tile is the same square, ordinary screenshots read
+as a curated set — *the grid does the work, not the photograph.* This is what solves "what fills the
+rectangle" for a consultant with no photography or video.
 
-## Goals
-
-1. Tokens (`src/styles/tokens.css`) encode the constitution; no hardcoded hex anywhere else.
-2. One `<BaseLayout>` replaces the eight pages that each re-render their own nav and footer.
-3. Semantic landmarks + skip link, so the a11y bar is reachable by construction.
-4. Motion respects `prefers-reduced-motion` at every point.
+**11. One easing curve, site-wide.** `cubic-bezier(.16, 1, .3, 1)`.
 
 ## Non-Goals
 
-- Page content (wave 4). This wave ships the shell and the system, not the pages.
-- **three.js / Lottie / Matter.js.** The reference ships ~425 KB compressed JS for these and
-  **does not itself hit Lighthouse 95**. None of it carries the design — the five moves that do
-  are all CSS. Explicitly rejected, not deferred.
-- A custom cursor that hides the native one. If built at all: gated on `(pointer: fine)`, never
-  load-bearing for accessibility.
+- **three.js, Lottie, Matter.js, GSAP, Lenis smooth-scroll.** The references ship 1.6 MB (bunch),
+  ~425 KB (cloudstudio) of JS and **none of them hits Lighthouse 95**. Everything that makes them
+  look like them is CSS. Explicitly rejected, not deferred.
+- Custom scroll hijacking (stefan sets `html { overflow: hidden }` and drives scroll from a rAF
+  loop). It breaks keyboard scrolling and costs a11y 100. Rejected.
+- `*:focus { outline: none }` — shipped by two of the three references. An instant WCAG 2.4.7
+  failure. We ship a real `:focus-visible` ring instead.
 
 ---
 
@@ -88,37 +97,30 @@ portfolio without great photography.
 
 | ID | Requirement | Priority | Status |
 |----|-------------|----------|--------|
-| FR-1 | `src/styles/tokens.css`: 8 custom properties, one hue, `--accent` aliases `--bg` | Must | Active |
-| FR-2 | `BaseLayout.astro` with `<header>`, `<nav>`, `<main>`, `<footer>` and a skip link | Must | Active |
-| FR-3 | Grain + vignette overlays, `aria-hidden`, `pointer-events: none` | Must | Active |
-| FR-4 | Ruled-index component for work rows (no card grid anywhere) | Must | Active |
-| FR-5 | Self-hosted Bricolage Grotesque + Geist Mono, preloaded, subset — **not** a render-blocking Google Fonts `@import` | Must | Active |
-| FR-6 | Every transition uses `--ease`; every animation is disabled under `prefers-reduced-motion` | Must | Active |
-| FR-7 | Hue is swappable via one `data-theme` attribute (lemon default; cielo/coral/menta/melocoton available) | Should | Active |
+| FR-1 | `tokens.css` is the only file containing a hex value | Must | **Done** |
+| FR-2 | `BaseLayout.astro` with header/nav/main/footer + skip link | Must | **Done** |
+| FR-3 | Self-hosted Bricolage Grotesque, preloaded, variable — no render-blocking font request | Must | **Done** |
+| FR-4 | Square media grid for work; no card grid, no ruled index | Must | **Done** |
+| FR-5 | Every transition uses `--ease`; all motion disabled under `prefers-reduced-motion` | Must | **Done** |
+| FR-6 | About page as a **typeset spread** (justified columns, first-line indent, asymmetric baselines) | Should | Open |
 
 ---
 
 ## Acceptance Criteria
 
-The bar the operator chose. Three are automated; the fourth is his.
+| # | Check | Passes when | Status |
+|---|-------|-------------|--------|
+| AC-1 | Lighthouse CI on every built page | Perf ≥ 95, A11y = 100, SEO = 100 | **Open** |
+| AC-2 | axe-core on every built page | zero violations | **Open** |
+| AC-3 | Contrast asserted in unit tests | ink ≥ 12:1; accent ≥ 4.5:1 as type AND as fill | ✅ |
+| AC-4 | No hardcoded hex outside `tokens.css` | grep → none | ✅ |
+| AC-5 | No mono, no texture, no `font-weight > 500` outside tokens | grep → none | ✅ |
+| AC-6 | Operator review in a browser | he says yes | ✅ **accepted 2026-07-14** |
 
-| # | Check | Passes when |
-|---|-------|-------------|
-| AC-1 | Lighthouse CI on every built page | Performance ≥ 95, Accessibility = 100, SEO = 100 |
-| AC-2 | axe-core against every built page in CI | **zero** violations |
-| AC-3 | Contrast: ink on hue, ink on paper, hue on ink | all ≥ 15:1, asserted in a unit test |
-| AC-4 | No hardcoded hex outside `tokens.css` | `grep -rE "#[0-9a-fA-F]{3,6}" src/ --exclude=tokens.css` → no matches |
-| AC-5 | No `border-radius` on a work row; no `.card` class exists | grep → no matches (constitution rule 4) |
-| AC-6 | Operator review in a browser | he says yes |
-
-AC-1 and AC-2 are new walls and must be **proven red** — introduce a contrast violation, watch
+AC-1 and AC-2 are the two remaining walls and must be **proven red** — introduce a violation, watch
 CI fail, remove it — exactly as waves 1 and 2 did.
-
----
 
 ## Deviations
 
-- The accepted prototype loads fonts via a Google Fonts `@import`, which is render-blocking.
-  FR-5 requires self-hosting them before this ships. Recorded so it is not forgotten.
-- The prototype's `[surface].astro` and `proto-tokens.css` are **throwaway** and are deleted in
-  this wave once the real tokens and layout exist.
+- AC-5's wall caught three `font-weight: 700` declarations left over from the v2 direction that
+  would otherwise have shipped. Fixed. The wall worked.

@@ -1,0 +1,172 @@
+/* src/styles/global.css — the system. No hex lives here; everything is a token. */
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-size: var(--root); /* everything downstream is rem and scales from this one line */
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: var(--w-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* selection inverts */
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ── type: hierarchy is scale. nothing is bold. ────────────────────────────── */
+h1,
+h2,
+h3 {
+  font-weight: var(--w-display);
+  line-height: var(--lh-display);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--t-h1);
+  letter-spacing: var(--ls-h1);
+}
+h2 {
+  font-size: var(--t-h2);
+  letter-spacing: var(--ls-h2);
+}
+h3 {
+  font-size: var(--t-h3);
+  letter-spacing: var(--ls-h2);
+}
+
+.hero-type {
+  font-size: var(--t-hero);
+  letter-spacing: var(--ls-hero);
+  line-height: 0.85;
+  font-weight: var(--w-display);
+}
+
+/* the label layer — same grotesque, just small and mid-weight. NO mono. */
+.label {
+  font-size: var(--t-label);
+  font-weight: var(--w-label);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.lead {
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+
+/* the one accent. a fill, or large display type. never small text. */
+.accent {
+  color: var(--blue);
+}
+.fill {
+  background: var(--blue);
+  color: var(--card);
+}
+
+/* ── layout: near-full-bleed, no max-width container ───────────────────────── */
+.shell {
+  padding-inline: var(--gutter);
+}
+section {
+  padding-block: var(--space-m);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gap);
+}
+@media (max-width: 900px) {
+  :root {
+    --cols: 6;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --cols: 2;
+  }
+}
+
+.rule {
+  border: 0;
+  border-block-start: 1px solid var(--hair);
+}
+
+/* ── a11y ──────────────────────────────────────────────────────────────────── */
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-pill);
+  text-decoration: none;
+}
+.skip:focus {
+  left: var(--gutter);
+  top: 1rem;
+}
+
+/* focus is never removed — the references all get this wrong; we don't */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── reveals ───────────────────────────────────────────────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

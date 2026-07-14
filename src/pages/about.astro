@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = await getCollection('experience');
+const sorted = experience.sort((a, b) => b.data.year.localeCompare(a.data.year));
+---
+
+<BaseLayout
+  title="About"
+  description="IT and data consultant. Universidad de Los Andes, Carnegie Mellon. Bogotá to Pittsburgh."
+>
+  <section class="head">
+    <div class="shell">
+      <p class="label" data-reveal>About</p>
+      <h1 data-reveal>Bogotá to Pittsburgh.</h1>
+      <div class="split intro">
+        <div></div>
+        <p class="lead" data-reveal>
+          Systems and Computer Engineering at Universidad de Los Andes, then Carnegie Mellon.
+          Consulting across banking, microfinance, industrial machinery and healthcare — the
+          common thread is framing the problem before anyone buys a solution.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="split section__head">
+        <h2 data-reveal>Experience</h2>
+        <p class="label meta" data-reveal>{String(sorted.length).padStart(3, '0')} — roles</p>
+      </div>
+
+      <ol class="timeline">
+        {sorted.map((e) => (
+          <li class="entry" data-reveal>
+            <p class="label entry__year">{e.data.year}</p>
+            <div>
+              <h3 class="entry__role">
+                {e.data.kind === 'professional' ? e.data.role : e.data.title}
+              </h3>
+              <p class="label entry__co">{e.data.company} — {e.data.duration}</p>
+              <p class="entry__desc">{e.data.description}</p>
+              <ul class="stack">
+                {e.data.technologies.slice(0, 6).map((t) => <li class="label chip">{t}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block-start: clamp(8rem, 18vh, 14rem);
+  }
+  .head .mono {
+    margin-block-end: 2rem;
+  }
+  .intro {
+    margin-block-start: clamp(3rem, 7vw, 6rem);
+  }
+  .section__head {
+    margin-block-end: clamp(2rem, 5vw, 4rem);
+  }
+  .meta {
+    align-self: end;
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-block-start: 1px solid var(--hair);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 2rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--hair);
+  }
+  @media (max-width: 700px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+  .entry__year {
+    opacity: 0.6;
+  }
+  .entry__role {
+    font-size: var(--t-row);
+    font-weight: var(--w-display);
+    letter-spacing: -0.02em;
+  }
+  .entry__co {
+    opacity: 0.6;
+    margin-block: 0.5rem 1rem;
+  }
+  .entry__desc {
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin-block-start: 1.25rem;
+  }
+  .chip {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-pill);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="nav shell">
+  <a href="/" class="nav__mark">Santiago Bolaños</a>
+  <nav aria-label="Main">
+    <ul class="nav__list">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="nav__link label" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+    background: rgb(var(--bg-rgb) / 0.86);
+    backdrop-filter: blur(8px);
+  }
+  .nav__mark {
+    font-weight: var(--w-label);
+    font-size: var(--t-label);
+    letter-spacing: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .nav__list {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .nav__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* the reference's whole personality in one declaration */
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    text-decoration: line-through;
+  }
+</style>

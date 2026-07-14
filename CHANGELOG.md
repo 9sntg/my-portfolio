@@ -9,6 +9,21 @@ not after, not in a batch.
 ## [Unreleased]
 
 ### Added
+- **Wave 3 — design system** (spec `003-design-system`). Off-white canvas (`#f1efeb`), ONE
+  grotesque (Bricolage) at weight 300, tight negative tracking, sub-100% leading, zero texture,
+  near-full-bleed with no max-width container, soft corners, and exactly ONE blue accent
+  (`#0017FE`) used as a fill — ~3% of pixels. Derived from a raw-source teardown of three
+  references that independently agree: bunch.agency, stefanvitasovic.dev, ngan-nguyen.com.
+- `BaseLayout.astro` — one shell with header/nav/main/footer and a skip link. The old SPA had all
+  eight pages separately render their own nav and footer, and `PostDetail.jsx` forgot the footer.
+- Work is a **square media grid**: uniform 1:1 crops, a client pill, and a typographic hover
+  overlay. Ordinary screenshots read as a curated set because the grid does the work.
+- Real pages on the shell: `/`, `/work`, `/work/[slug]` (one per project — 26 of them), `/about`,
+  `/contact`, and a `404`. The old SPA rendered a blank page on an unknown URL.
+- Design-constitution walls: contrast asserted in unit tests; no hardcoded hex outside
+  `tokens.css`; no mono; no texture; no `font-weight > 500`. The bold-weight wall immediately
+  caught three `font-weight: 700` leftovers that would otherwise have shipped.
+
 - **Wave 2 — content collections** (spec `002-content-collections`). All content moved out of
   hand-written JS arrays into typed, Zod-validated Astro content collections. 26 projects
   (14 professional, 12 academic) and 6 experience entries migrated **mechanically**, not retyped.

@@ -1,0 +1,121 @@
+---
+// A real page per project — with a real URL, a real <title>, and real prerendered HTML.
+// The old SPA showed these in a <div onClick> modal with no role, no focus trap, no Escape,
+// and no URL. Nothing was linkable and nothing was reachable by keyboard.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all.map((p) => ({ params: { slug: p.data.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const isPro = d.kind === 'professional';
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.detailImage}>
+  <article>
+    <section class="head">
+      <div class="shell">
+        <p class="label" data-reveal>
+          {isPro ? d.company : d.institution} — {isPro ? d.timeline : d.course}
+        </p>
+        <h1 data-reveal>{d.title}</h1>
+
+        <dl class="facts" data-reveal>
+          <div><dt class="label">Role</dt><dd>{d.role}</dd></div>
+          <div><dt class="label">Timeline</dt><dd>{d.timeline}</dd></div>
+          {isPro && <div><dt class="label">Industry</dt><dd>{d.industry}</dd></div>}
+          {isPro && <div><dt class="label">Location</dt><dd>{d.location}</dd></div>}
+        </dl>
+      </div>
+    </section>
+
+    <section class="dark">
+      <span class="ghost" hidden aria-hidden="true">{isPro ? '01' : '02'}</span>
+      <div class="shell">
+        <div class="split">
+          <h2 data-reveal>{isPro ? 'The problem' : 'The goal'}</h2>
+          <p class="lead" data-reveal>{isPro ? d.problem : d.goal}</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="split">
+          <h2 data-reveal>{isPro ? 'What I did' : 'The outcome'}</h2>
+          <p class="lead" data-reveal>{isPro ? d.solution : d.outcome}</p>
+        </div>
+
+        <ul class="stack" data-reveal>
+          {d.techStack.map((t) => <li class="label chip">{t}</li>)}
+        </ul>
+
+        {!isPro && d.github && (
+          <ul class="repos" data-reveal>
+            {d.github.map((g) => (
+              <li><a href={g.url} class="label repo">{g.name} ↗</a></li>
+            ))}
+          </ul>
+        )}
+
+        <p class="back"><a href="/work" class="label">← All work</a></p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block-start: clamp(8rem, 18vh, 14rem);
+  }
+  .head .mono {
+    margin-block-end: 2rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 2rem;
+    margin-block-start: clamp(3rem, 7vw, 5rem);
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--hair);
+  }
+  .facts dt {
+    opacity: 0.6;
+    margin-block-end: 0.4rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: var(--w-display);
+  }
+  .stack,
+  .repos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+  }
+  .chip {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-pill);
+  }
+  .repo {
+    color: inherit;
+    text-decoration: none;
+    border-block-end: 1.5px solid currentColor;
+  }
+  .back {
+    margin-block-start: clamp(3rem, 8vw, 5rem);
+  }
+  .back a {
+    color: inherit;
+    text-decoration: none;
+    border-block-end: 1.5px solid currentColor;
+  }
+</style>

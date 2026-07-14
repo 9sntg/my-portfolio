@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
+
+const all = await getCollection('projects');
+const professional = all.filter((p) => p.data.kind === 'professional');
+const academic = all.filter((p) => p.data.kind === 'academic');
+---
+
+<BaseLayout
+  title="Work"
+  description="Professional and academic engagements: ERP selection, lean transformation, digital strategy, data platforms and microservices architecture."
+>
+  <section class="head">
+    <div class="shell">
+      <p class="label" data-reveal>{String(all.length).padStart(3, '0')} — projects</p>
+      <h1 data-reveal>Work.</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="split section__head">
+        <h2 data-reveal>Professional</h2>
+        <p class="label meta" data-reveal>{professional.length} engagements</p>
+      </div>
+      <WorkGrid items={professional} />
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="split section__head">
+        <h2 data-reveal>Academic</h2>
+        <p class="label meta" data-reveal>{academic.length} projects</p>
+      </div>
+      <WorkGrid items={academic} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block-start: clamp(8rem, 18vh, 14rem);
+  }
+  .head .mono {
+    margin-block-end: 2rem;
+  }
+  .section__head {
+    margin-block-end: clamp(2rem, 5vw, 4rem);
+  }
+  .meta {
+    align-self: end;
+  }
+</style>

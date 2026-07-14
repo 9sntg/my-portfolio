@@ -1,0 +1,56 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { href: 'mailto:santiagbv@gmail.com', label: 'santiagbv@gmail.com' },
+  { href: 'https://www.linkedin.com/in/santiagbv', label: 'LinkedIn' },
+  { href: 'https://github.com/jsantiagobv', label: 'GitHub' },
+];
+---
+
+<footer class="foot shell">
+  <hr class="rule" />
+  <div class="foot__inner">
+    <p class="foot__cta hero-type">Let's talk.</p>
+    <ul class="foot__links">
+      {links.map((l) => (
+        <li><a href={l.href} class="foot__link">{l.label}</a></li>
+      ))}
+    </ul>
+  </div>
+  <p class="label foot__meta">© {year} Santiago Bolaños — Bogotá / Pittsburgh</p>
+</footer>
+
+<style>
+  .foot {
+    padding-block: var(--space-m) 2rem;
+  }
+  .foot__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-block-start: var(--space-s);
+  }
+  .foot__cta {
+    color: var(--blue);
+  }
+  .foot__links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: right;
+  }
+  .foot__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .foot__link:hover {
+    text-decoration: line-through;
+  }
+  .foot__meta {
+    margin-block-start: var(--space-m);
+  }
+</style>

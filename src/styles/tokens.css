@@ -1,0 +1,86 @@
+/* src/styles/tokens.css — the design constitution, encoded.
+   Spec: specs/003-design-system.md.
+   THIS IS THE ONLY FILE ALLOWED TO CONTAIN A HEX VALUE. (A test greps for violations.)
+
+   Derived from three references that agree with each other: bunch.agency, stefanvitasovic.dev,
+   ngan-nguyen.com. The formula, verbatim from all three:
+
+     off-white canvas + ONE grotesque at a non-bold weight + aggressively tight tracking
+     + sub-100% leading + ZERO texture + near-full-bleed + soft corners
+     + exactly ONE blue accent, used as a FILL, never as a mood.
+
+   Color is 3–5% of pixels here. It is a signal, not a ground. (The previous direction —
+   a full-bleed lemon color field with grain, vignette and a mono layer — was the opposite
+   of this on every axis, and is gone.) */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  /* ── canvas: warm off-white. never pure white — white cards must read as objects ON it ── */
+  --bg: #f1efeb;
+  --ink: #1c1c1a; /* warm near-black — 14.6:1 on --bg */
+  --ink-2: #5f5d58; /* secondary text — 5.4:1, AA */
+  --hair: #d6d3cc; /* hairline rules only. NEVER a text color. */
+  --card: #ffffff; /* objects sitting on the canvas */
+
+  /* ── exactly ONE accent. A FILL, with ink on top. Also legal as display type (6.6:1). ── */
+  --blue: #0017fe;
+
+  --ink-rgb: 28 28 26;
+  --bg-rgb: 241 239 235;
+  --blue-rgb: 0 23 254;
+
+  /* ── one family. no mono. no serif. ────────────────────────────────────── */
+  --font: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ── fluid rem: the whole design is a 1440 artboard divided by 1440. ─────
+     1rem = 20px at 1440w, scaling with the viewport. Everything downstream is rem,
+     so the page scales like a printed spread instead of sitting in a box. */
+  --root: clamp(16px, 1.389vw, 22px);
+
+  /* ── type. hierarchy is SCALE, not weight. Nothing is bold. ─────────────── */
+  --w-display: 300; /* big type is LIGHT */
+  --w-body: 400;
+  --w-label: 500;
+
+  --t-hero: clamp(3.2rem, 8vw, 9rem);
+  --t-h1: clamp(2.6rem, 6vw, 6.5rem);
+  --t-h2: clamp(1.9rem, 3.2vw, 3.2rem);
+  --t-h3: clamp(1.2rem, 1.6vw, 1.6rem);
+  --t-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --t-label: clamp(0.72rem, 0.82vw, 0.85rem);
+
+  /* tracking is negative everywhere and scales with the type */
+  --ls-hero: -0.04em;
+  --ls-h1: -0.035em;
+  --ls-h2: -0.03em;
+  --ls-body: -0.015em;
+
+  /* sub-100% leading on display; loose on body */
+  --lh-display: 0.88;
+  --lh-body: 1.35;
+
+  /* ── grid: near-full-bleed. no max-width container. ─────────────────────── */
+  --gutter: 4vw;
+  --cols: 12;
+  --gap: 1.6rem;
+
+  /* ── soft corners as a system ───────────────────────────────────────────── */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 30px;
+  --r-pill: 100vw;
+
+  --space-s: clamp(2rem, 4vw, 3rem);
+  --space-m: clamp(4rem, 8vw, 7rem);
+  --space-l: clamp(6rem, 12vw, 11rem);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}

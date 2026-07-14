@@ -1,18 +1,102 @@
 ---
-// src/pages/index.astro — placeholder. Wave 1 proves the toolchain; wave 4 builds the real home page.
-// Spec: specs/001-scaffold-and-walls.md
-const title = 'Santiago Bolaños';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+
+const all = await getCollection('projects');
+const work = all.filter((p) => p.data.kind === 'professional');
+const featured = work.slice(0, 6);
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Rebuild in progress — see plans/001-astro-ssg-rebuild.</p>
-    </main>
-  </body>
-</html>
+
+<BaseLayout
+  title="Santiago Bolaños"
+  description="IT and data consultant. ERP selection, lean transformation, digital strategy and data platforms across banking, microfinance, industrial machinery and healthcare."
+>
+  <!-- HERO: bottom-anchored, hairline rule beneath. Both references do exactly this. -->
+  <section class="hero shell">
+    <div class="hero__body">
+      <p class="label" data-reveal>Santiago Bolaños — IT &amp; Data Consultant</p>
+      <h1 class="hero-type" data-reveal>
+        Systems that<br />actually <span class="accent">ship</span>.
+      </h1>
+      <div class="hero__row">
+        <p class="lead" data-reveal>
+          {work.length} engagements across banking, microfinance, industrial machinery and
+          healthcare. I frame the problem before anyone buys a solution.
+        </p>
+        <p class="label" data-reveal>Bogotá / Pittsburgh</p>
+      </div>
+    </div>
+    <hr class="rule" />
+  </section>
+
+  <!-- WORK: square media grid. The tile is the case. -->
+  <section class="shell">
+    <div class="head">
+      <h2 data-reveal>Selected work</h2>
+      <a href="/work" class="head__all label" data-reveal>All {all.length} projects ↗</a>
+    </div>
+    <WorkGrid items={featured} />
+  </section>
+
+  <!-- one blue fill. the only saturated block on the page. -->
+  <section class="shell">
+    <div class="slab fill" data-reveal>
+      <h2 class="slab__line">Diagnose before you build.</h2>
+      <p class="slab__body">
+        Most transformation programs fail because someone bought the solution before anyone
+        framed the problem. I start with the process, the data, and the people who run it.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-block-size: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* bottom-anchored */
+    padding-block-end: 2rem;
+  }
+  .hero__body {
+    padding-block-end: 2rem;
+  }
+  .hero .hero-type {
+    margin-block: 1.5rem 0;
+  }
+  .hero__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-s);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-block-end: var(--space-s);
+  }
+  .head__all {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .head__all:hover {
+    text-decoration: line-through;
+  }
+  .slab {
+    border-radius: var(--r-lg);
+    padding: clamp(2rem, 5vw, 4.5rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .slab__line {
+    max-width: 18ch;
+  }
+  .slab__body {
+    max-width: 52ch;
+    opacity: 0.9;
+  }
+</style>

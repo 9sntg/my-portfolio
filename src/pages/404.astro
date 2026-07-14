@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Not found" description="That page does not exist.">
+  <section class="nf">
+    <div class="shell">
+      <p class="label" data-reveal>404</p>
+      <h1 data-reveal>That page doesn't exist.</h1>
+      <p class="back"><a href="/" class="label">← Back to the index</a></p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf {
+    min-block-size: 90svh;
+    display: flex;
+    align-items: center;
+  }
+  .nf .mono {
+    margin-block-end: 2rem;
+  }
+  .back {
+    margin-block-start: 3rem;
+  }
+  .back a {
+    color: inherit;
+    text-decoration: none;
+    border-block-end: 1.5px solid currentColor;
+  }
+</style>
